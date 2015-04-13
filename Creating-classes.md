@@ -23,3 +23,19 @@ You can use the following attributes to customize the mapping of a class to a re
 * [Column.Indexed]
 
 The class itself can be mapped to a different table by using the [MapTo(tableName)] attribute
+
+For example:
+
+```csharp
+[MapTo("Products")]
+public class Product
+{
+    [Column.PrimaryKey(AutoIncrement=true)]
+    public int ProductID;
+
+    [Column.Size(100)] [Column.NotNull]
+    public string ProductName;
+
+    public decimal Price;    
+}
+```
