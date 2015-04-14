@@ -81,3 +81,8 @@ public class OrderItem
 }
 ```
 
+To fully customize the naming convention, you can create your own naming convention class derived from `NamingConvention` and tell Velox.DB to use it:
+
+```csharp
+Vx.Config.NamingConvention = new MyNamingConvention();
+```
