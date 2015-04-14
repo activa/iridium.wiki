@@ -11,30 +11,73 @@ The default naming convention will correctly map the following tables:
 ```csharp
 public class Product
 {
-   public string ProductID {get;set;}       // Primary key, no autoincrement
-   public string Description {get;set}
-   public decimal Price {get;set;}
+   public string ProductID;          // Primary key, no autoincrement
+   public string Description;
+   public decimal Price;
 
-   public IDataSet<OrderItem> {get;set;} // related using OrderItem.ProductID
+   public IDataSet<OrderItem>;       // related using OrderItem.ProductID
 }
 
 public class Order 
 {
-   public int OrderID {get;set;}            // Primary key, autoincrement
-   public DateTime Date {get;set;}
+   public int OrderID;               // Primary key, autoincrement
+   public DateTime Date;
    
-   public OrderItem[] OrderItems {get;set;} // Related using OrderItem.ProductID
+   public OrderItem[] OrderItems;    // Related using OrderItem.OrderID
 }
 
 public class OrderItem
 {
-   public int OrderItemID {get;set;}  // Primary key, Autoincrement
-   public int OrderID {get;set;}      // Indexed
-   public string ProductID {get;set;} // Indexed
-   public int Qty {get;set;}
+   public int OrderItemID;           // Primary key, Autoincrement
+   public int OrderID;               // Indexed, relation key
+   public string ProductID;          // Indexed, relation key
+   public int Qty; 
 
-   public Order Order {get;set;}      // Related using "OrderID"
-   public Product Product {get;set;}  // Related using "ProductID"
+   public Order Order;               // Related using "OrderID"
+   public Product Product;           // Related using "ProductID"
+}
+```
+
+An alternative naming convention is to use "ID" as the primary key. To use this naming convention you can redefine the naming convention as follows:
+
+```csharp
+Vx.Config.NamingConvention = new NamingConvention()
+                              {
+                                PrimaryKeyName = "ID",
+                                OneToManyKeyName = NamingConvention.CLASS_NAME + "ID",
+                                ManyToOneKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
+                              };
+```
+
+The corresponding object model for this naming convention is:
+
+```csharp
+public class Product
+{
+   public string ID;                 // Primary key, no autoincrement
+   public string Description;
+   public decimal Price;
+
+   public IDataSet<OrderItem>;       // related using OrderItem.ProductID
 }
 
+public class Order 
+{
+   public int ID;                    // Primary key, autoincrement
+   public DateTime Date;
+   
+   public OrderItem[] OrderItems;    // Related using OrderItem.OrderID
+}
+
+public class OrderItem
+{
+   public int ID;                    // Primary key, Autoincrement
+   public int OrderID;               // Indexed, relation key
+   public string ProductID;          // Indexed, relation key
+   public int Qty; 
+
+   public Order Order;               // Related using "OrderID" -> "Order.ID"
+   public Product Product;           // Related using "ProductID" -> "Product.ID"
+}
 ```
+
