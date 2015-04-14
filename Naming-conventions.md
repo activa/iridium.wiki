@@ -1,7 +1,7 @@
 Classes are mapped to tables using naming conventions and/or attributes. Attributes have priority over naming conventions.
 
 The default naming convention is:
-- Primary key name: "<TableName>ID" *(for example: `ProductID`)*
+- Primary key name: `<TableName>ID` *(for example: `ProductID`)*
 - Integer primary keys are auto-increment by default
 - Relation column: name of the primary key of the related table
 - Fields ending in "ID" are indexed.
