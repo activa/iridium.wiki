@@ -41,12 +41,11 @@ public class OrderItem
 An alternative naming convention is to use "ID" as the primary key. To use this naming convention you can redefine the naming convention as follows:
 
 ```csharp
-Vx.Config.NamingConvention = new NamingConvention()
-                              {
-                                PrimaryKeyName = "ID",
-                                OneToManyKeyName = NamingConvention.CLASS_NAME + "ID",
-                                ManyToOneKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
-                              };
+Vx.Config.NamingConvention = new NamingConvention() {
+                    PrimaryKeyName = "ID",
+                    OneToManyForeignKeyName = NamingConvention.CLASS_NAME + "ID",
+                    ManyToOneLocalKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
+                  };
 ```
 
 The corresponding object model for this naming convention is:
