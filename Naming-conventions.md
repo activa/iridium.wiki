@@ -42,10 +42,10 @@ An alternative naming convention is to use "ID" as the primary key. To use this 
 
 ```csharp
 Vx.Config.NamingConvention = new NamingConvention() {
-                    PrimaryKeyName = "ID",
-                    OneToManyForeignKeyName = NamingConvention.CLASS_NAME + "ID",
-                    ManyToOneLocalKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
-                  };
+               PrimaryKeyName = "ID",
+               OneToManyForeignKeyName = NamingConvention.CLASS_NAME + "ID",
+               ManyToOneLocalKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
+            };
 ```
 
 The corresponding object model for this naming convention is:
