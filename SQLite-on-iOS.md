@@ -16,7 +16,7 @@ Vx.DB.DataSet<Customer>().Save(new Customer { Name = "John" });
 ```
 
 ##### The better way
-
+```csharp
 public class DbContext : SqliteContext
 {
      public DbContext() : base(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "my.db")
