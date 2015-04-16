@@ -33,3 +33,26 @@ var dbContext = new DbContext();
 
 dbContext.Customers.Save(new Customer { Name = "John" });
 ```
+
+You can also set the name of the database file later if you prefer (as long as you set it before the first data access):
+
+```csharp
+public class DbContext : SqliteContext
+{
+     public IDataSet<Customer> Customers {get;set;}
+     public IDataSet<Product> Products {get;set;}
+}
+
+// ...
+
+var dbContext = new DbContext();
+
+// ...
+
+dbContext.FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "my.db");
+
+// ...
+
+dbContext.Customers.Save(new Customer { Name = "John" });
+```
+
