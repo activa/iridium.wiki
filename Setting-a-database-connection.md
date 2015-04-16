@@ -31,6 +31,11 @@ The dataset class is lightweight so there's very little penalty in calling DataS
 var dbCustomers = dbContext.DataSet<Customer>();
 var dbOrders = dbContext.DataSet<Order>();
 var dbProducts = dbContext.DataSet<Product>();
+
+// You can use those datasets many times as they are immutable:
+
+dbCustomers.Save(new Customer { ... });
+var someCustomers = dbCustomers.Where(...);
 ```
 
 But there's a better way:
