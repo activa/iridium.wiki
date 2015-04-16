@@ -1,0 +1,58 @@
+In general, all database operations are performed on a `Context` object. A Context object needs a DataProvider which is specific to the type of database you're using.
+
+```csharp
+var dbContext = new Vx.Context(new SqliteDataProvider("my.db"));
+
+// store dbContext somewhere
+
+// OR assign it to the default static context property:
+Vx.DB = dbContext;
+```
+
+All database providers also have a dedicated Context class that you can use:
+```csharp
+var dbContext = new SqliteContext("my.db");
+```
+
+Any database operation performed on a table need a IDataSet<T>, which is an immutable object. To get a dataset for a context, call the `DataSet<T>()` method:
+
+```csharp
+var customers = dbContext.DataSet<Customer>();
+
+var customer = customers.Read(1);
+
+// or even:
+
+var customer = dbContext.DataSet<Customer>().Read(1);
+```
+The dataset class is lightweight so there's very little penalty in calling DataSet<T> every time, but it's not very readable so it may be better to store the dataset objects for later use:
+
+```csharp
+var dbCustomers = dbContext.DataSet<Customer>();
+var dbOrders = dbContext.DataSet<Order>();
+var dbProducts = dbContext.DataSet<Product>();
+```
+
+But there's a better way:
+
+#####Deriving from Vx.Context
+
+You can derive your own context class from Vx.Context and let Velox.DB create all the datasets for you:
+
+```csharp
+public class MyContext : SqliteContext
+{
+   public MyContext() : base("my.db") {}
+
+   IDataSet<Customer> Customers; // will be assigned automatically
+   IDataSet<Order> Orders;       // will be assigned automatically
+   IDataSet<Product> Products;   // will be assigned automatically
+}
+
+// ....
+
+var db = new MyContext();
+
+var customer = db.Customers.Read(1);
+```
+
