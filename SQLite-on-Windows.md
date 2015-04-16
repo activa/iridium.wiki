@@ -10,7 +10,12 @@ SqliteContext.Use("Data\\my.db");
 // ...
 
 Vx.DB.CreateTable<Customer>();
+//
 Vx.DB.DataSet<Customer>().Save(new Customer { Name = "John" });
+//
+var johnCustomers = from c in Vx.DB.DataSet<Customer>() 
+                    where c.Name.StartsWith("John") 
+                    select c;
 ```
 
 ##### The better way
