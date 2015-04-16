@@ -36,7 +36,7 @@ var dbContext = new DbContext();
 //
 dbContext.Customers.Save(new Customer { Name = "John" });
 //
-var johnCustomers = from c in Vx.DB.DataSet<Customer>() 
+var johnCustomers = from c in dbContext.Customers 
                     where c.Name.StartsWith("John") 
                     select c;
 ```
