@@ -57,8 +57,4 @@ var dbContext = new DbContext();
 // ...
 
 dbContext.FileName = "Data\\my.db";
-
-// ...
-
-dbContext.Customers.Save(new Customer { Name = "John" });
 ```
