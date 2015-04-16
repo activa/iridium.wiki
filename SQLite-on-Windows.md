@@ -33,8 +33,12 @@ public class DbContext : SqliteContext
 // ...
 
 var dbContext = new DbContext();
-
+//
 dbContext.Customers.Save(new Customer { Name = "John" });
+//
+var johnCustomers = from c in Vx.DB.DataSet<Customer>() 
+                    where c.Name.StartsWith("John") 
+                    select c;
 ```
 
 You can also set the name of the database file later if you prefer (as long as you set it before the first data access):
