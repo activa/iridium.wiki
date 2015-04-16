@@ -56,3 +56,32 @@ var db = new MyContext();
 var customer = db.Customers.Read(1);
 ```
 
+######Static context
+
+If you prefer to have your context and datasets available as static fields, you can do something like this:
+
+```csharp
+public static class DB
+{
+   public class MyContext : SqliteContext
+   {
+      public MyContext() : base("my.db") {}
+
+      IDataSet<Customer> Customers;
+      IDataSet<Order> Orders;
+      IDataSet<Product> Products;
+   }
+
+   public static MyContext Context = new MyContext();
+}
+
+/// ...
+
+public void Main()
+{
+    Console.WriteLine("We have {0} customers in the database",
+                 DB.Context.Customers.Count()
+              );
+}
+```
+
