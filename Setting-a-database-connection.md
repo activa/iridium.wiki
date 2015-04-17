@@ -14,16 +14,18 @@ All database providers also have a dedicated Context class that you can use:
 var dbContext = new SqliteContext("my.db");
 ```
 
-Any database operation performed on a table need a IDataSet<T>, which is an immutable object. To get a dataset for a context, call the `DataSet<T>()` method:
+Any database operation performed on a table needs a IDataSet<T>, which is an immutable object. To get a dataset for a context, call the `DataSet<T>()` method:
 
 ```csharp
-var customers = dbContext.DataSet<Customer>();
-
-var customer = customers.Read(1);
-
-// or even:
-
 var customer = dbContext.DataSet<Customer>().Read(1);
+
+// To work with single objects, you don't actually need a DataSet<T>:
+
+var customer = dbContext.Read<Customer>(1);
+//
+dbContext.Save(customer);
+//
+dbContext.Delete(customer);
 ```
 The dataset class is lightweight so there's very little penalty in calling DataSet<T> every time, but it's not very readable so it may be better to store the dataset objects for later use:
 
