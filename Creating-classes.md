@@ -15,6 +15,7 @@ The default naming convention will map this class to a table "Product" with a pr
 
 You can use the following attributes to customize the mapping of a class to a record:
 
+* [Table.Name]
 * [Column.PrimaryKey]
 * [Column.PrimaryKey(AutoIncrement=true|false)]
 * [Column.Name(columnName)]
