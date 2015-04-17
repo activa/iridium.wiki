@@ -11,7 +11,7 @@ public class Product
 }
 ```
 
-The default naming convention will map this class to a table "Product" with a primary key "ProductID". The default naming convention is to use "<Table>ID" as primary key and the name of the primary key of the related table for relations. The naming convention is fully configurable though. See [[Naming conventions]] for more information.
+The default naming convention will map this class to a table "Product" with a primary key "ProductID". The default naming convention is to use `<Table>ID` as primary key and the name of the primary key of the related table for relations. The naming convention is fully configurable though. See [[Naming conventions]] for more information.
 
 You can use the following attributes to customize the mapping of a class to a record:
 
