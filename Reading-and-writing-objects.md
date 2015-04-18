@@ -16,4 +16,24 @@ The following methods are available to read a single object from the database:
 * `T Read(object key)`
 * `T Load(T obj, object key)`
 
-*(to be completed)*
+`Read()` will read a single object with the given primary key. If the object doesn't exist, `null` will be returned. Load() will load data from the database for the given primary key and store it in the object. This is generally not used very often, except in case you have fields in the object that are not mapped to database fields.
+
+Examples:
+```csharp
+Customer customer = dbContext.Read(customerId);
+//
+Customer customer = new Customer();
+
+customer.Load(customer, customerId);
+```
+
+There's one additional method to read a single object, and it takes a filter expression as the only parameter:
+
+* `T Read(expression)`
+
+This is exactly the same as calling DataSet<T>.FirstOrDefault(filter).
+
+Example:
+```csharp
+Customer customer = dbContext.Read(c => c.SSN == "999-99-9999");
+```
