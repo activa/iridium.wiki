@@ -3,6 +3,7 @@
 * [[Setting a database connection]]
 * [[Creating classes]]
 * [[Naming conventions]]
+* [[Reading and writing objects]]
 
 ######Platforms
 * [[SQLite on iOS]]
