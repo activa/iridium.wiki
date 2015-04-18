@@ -37,3 +37,22 @@ Example:
 ```csharp
 Customer customer = dbContext.Read(c => c.SSN == "999-99-9999");
 ```
+
+#### Deleting objects
+
+*(to be completed)*
+
+#### Using ActiveRecord extensions
+
+To make it easier to work with the methods discussed above, you can use extension methods to read, save and delete objects:
+
+```csharp
+Customer customer = new Customer() { ... };
+
+customer.Save(); // is equivalent to dbContext.Save(customer)
+
+customer.Delete(); // is equivalent to dbContext.Delete(customer)
+```
+
+To be able to use those extension methods, your object classes should implement the `IEntity` interface. The interface doesn't have any methods as it is just a marker to tell Velox.DB that it should add extension methods to your classes.
+
