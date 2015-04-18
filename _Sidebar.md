@@ -1,5 +1,6 @@
 * [[Quick Overview]]
 
+######Using Velox.DB
 * [[Setting a database connection]]
 * [[Creating classes]]
 * [[Naming conventions]]
