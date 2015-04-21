@@ -100,3 +100,22 @@ In addition, you can also filter the related records:
 foreach (var order in customer.Orders.Where(o => o.OrderDate >= DateTime.Today.AddMonths(-1)))
    /* do something with order */
 ```
+
+If you don't declare the one-to-many relation as `IEnumerable<T>` or `IDataSet<T>`, you will need to manually load the relations when you need them:
+
+```csharp
+public class Customer
+{
+   //....
+
+   [Relation]
+   public Order[] Orders {get;set;}
+}
+
+// ...
+
+var customer = dbContext.Read(customerId, c => c.Orders);
+
+foreach (var order in customer.Orders)
+    /* do something with order */;
+```
