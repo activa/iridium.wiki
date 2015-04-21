@@ -16,3 +16,5 @@ public class Order
    public Customer Customer {get;set;}
 }
 ```
+
+The default naming convention is for the relation key to be the same name as the primary key of the related class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(LocalKey="CustID")]`.
