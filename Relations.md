@@ -17,4 +17,4 @@ public class Order
 }
 ```
 
-The default naming convention is for the relation key to be the same name as the primary key of the related class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(LocalKey="CustID")]`.
+The default naming convention is for the relation key to be the same name as the primary key of the related class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(LocalKey="CustID")]`. _LocalKey_ refers to the field name in the class itself, not the related class.
