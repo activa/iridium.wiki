@@ -49,7 +49,7 @@ The default naming convention is for the relation key in the related class to be
 
 #### Reading relations
 
-Many-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>`.
+Many-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>` or `IEnumerable<T>`.
 
 There are several ways to load relations:
 
