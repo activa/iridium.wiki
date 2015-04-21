@@ -1,6 +1,6 @@
 Velox.DB supports two types of relations:
-* [[ManyToOne]](#many-to-one)
-* OneToMany
+* [ManyToOne](#many-to-one)
+* [OneToMany](#one-to-many)
 
 One-To-One relations can be defined by creating a Many-To-One relation on both related classes.
 
