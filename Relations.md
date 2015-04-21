@@ -55,7 +55,7 @@ There are several ways to load relations:
 
 * Vx.LoadRelations(relation1, relation2, ...)
 * context.Read(key, relation1, relation2, ...);
-* dataSet.WithLoadedRelations(relation1, relation2, ...)
+* dataSet.WithRelations(relation1, relation2, ...)
 
 `relation1`, etc are lambda expressions referencing the relations to be loaded
 
@@ -69,4 +69,34 @@ var order = dbContext.Read<Order>(orderId, o => o.Customer);
 var order = dbContext.Read<Order>(orderId);
 
 Vx.LoadRelations(() => order.Customer);
+```
+
+For one-to-many relations it can be a lot easier if you declare the relation using either `IDataSet<T>` or `IEnumerable<T>`. In that case you don't need to load the relation explicitly because the relation will be loaded the first time you try to enumerate the collection:
+
+```csharp
+public class Customer
+{
+   //....
+
+   // no attribute required
+   public IDataSet<Order> Orders {get;set;}
+}
+
+// ...
+
+var customer = dbContext.Read(customerId);
+
+// enumerating over customer.Orders will load
+// the related records
+foreach (var order in customer.Orders)
+    /* do something with order */;
+```
+
+In addition, you can also filter the related records:
+
+```csharp
+
+// retrieve all orders from customer within the last month
+foreach (var order in customer.Orders.Where(o => o.OrderDate >= DateTime.Today.AddMonths(-1)))
+   /* do something with order */
 ```
