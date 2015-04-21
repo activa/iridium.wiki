@@ -22,7 +22,7 @@ The default naming convention is for the relation key to be the same name as the
 
 ##### One-To-Many
 
-To define a one-to-many relation, create a collection (enumerable) field or property of the related class and either mark it with the `[Relation]` attribute or make the field of type IDataSet<T>:
+To define a one-to-many relation, create a collection (enumerable) field or property of the related class and either mark it with the `[Relation]` attribute or make the field of type `IDataSet<T>`:
 
 ```csharp
 public class Customer
@@ -44,3 +44,27 @@ public class Customer
 ```
 
 The default naming convention is for the relation key in the related class to be the same name as the primary key of the declaring class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(ForeignKey="CustID")]`. _ForeignKey_ refers to the field name in related class.
+
+#### Reading relations
+
+Many-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>`.
+
+There are several ways to load relations:
+
+* Vx.LoadRelations(relation1, relation2, ...)
+* context.Read(key, relation1, relation2, ...);
+* dataSet.WithLoadedRelations(relation1, relation2, ...)
+
+`relation1`, etc are lambda expressions referencing the relations to be loaded
+
+For example, reading a record of type `Order` with the related `Customer` record:
+
+```csharp
+var order = dbContext.Read<Order>(orderId, o => o.Customer);
+
+// or
+
+var order = dbContext.Read<Order>(orderId);
+
+Vx.LoadRelations(() => order.Customer);
+```
