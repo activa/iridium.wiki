@@ -14,3 +14,6 @@
 * [[SQLite on Windows 8.1]]
 * [[SQL Server]]
 * [[MySql]]
+
+######Future
+* [[Planned features]]
