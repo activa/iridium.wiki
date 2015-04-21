@@ -5,6 +5,7 @@
 * [[Creating classes]]
 * [[Naming conventions]]
 * [[Reading and writing objects]]
+* [[Relations]]
 
 ######Platforms
 * [[SQLite on iOS]]
