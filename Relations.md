@@ -4,6 +4,8 @@ Velox.DB supports two types of relations:
 
 One-To-One relations can be defined by creating a Many-To-One relation on both related classes.
 
+#### Defining relations
+
 ##### Many-To-One
 To define a many-to-one relation, create a field or property of the related class and either mark it with the `[Relation]` attribute or have the related class implement the `IEntity` interface:
 
