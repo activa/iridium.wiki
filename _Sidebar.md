@@ -19,6 +19,7 @@
 * [[Attributes]]
 * [[Vx.Context]]
 * [[IDataSet]]
+* [[Vx.Config]]
 
 ######Future
 * [[Planned features]]
