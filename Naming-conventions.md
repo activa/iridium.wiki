@@ -15,7 +15,7 @@ public class Product
    public string Description;
    public decimal Price;
 
-   public IDataSet<OrderItem>;       // related using OrderItem.ProductID
+   public IDataSet<OrderItem> OrderItems;       // related using OrderItem.ProductID
 }
 
 public class Order 
