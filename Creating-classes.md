@@ -49,48 +49,4 @@ public class Product
 
 #### Defining relations
 
-You can define One-To-Many, Many-To-One relations in your classes by simply referencing the other object or collection:
-
-```csharp
-public class Order
-{
-    public int OrderID;
-
-    // One-To-Many relation, using "OrderID" as key
-    public IEnumerable<OrderItem> OrderItems;
-}
-
-public class OrderItem
-{
-    public int OrderItemID;
-    public int OrderID;
-
-    // Many-To-One relation, using "OrderID" as key
-    public Order Order;
-}
-```
-
-One-To-Many relations can be defined as any type that implements IEnumerable<T>, but you can make life a lot easier by declaring them as DataSet<T>. When you do, there's no need to explicitly load the relation because it will be lazy-loaded when you try to enumerate the collection.
-
-```csharp
-public class Order
-{
-    public int OrderID;
-
-    // One-To-Many relation, using "OrderID" as key
-    public DataSet<OrderItem> OrderItems;
-}
-
-// ...
-
-int orderId = 1234;
-var order = db.Read<Order>(orderId);
-
-foreach (var item in order.OrderItems.Where(oi => oi.Price > 100.0))
-{
-    Console.WriteLine("Order Item {0}", item.OrderItemID);
-}
-
-// Note that this last statement will execute SQL similar to this:
-// select * from OrderItem where OrderID=1234 and Price>100.0
-```
+See [[Relations]]
