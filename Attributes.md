@@ -2,7 +2,8 @@
 
 #####`[Table.Name]`
 
-Usage: `[Table.Name(tableName)]`
+Usages:
+* `[Table.Name(tableName)]`
 
 Defines the name of the table for storing records of this type. If omitted the class name will be used.
 
@@ -10,14 +11,16 @@ Defines the name of the table for storing records of this type. If omitted the c
 
 #####`[Column.Name]`
 
-Usage: `[Column.Name(columnName)]`
+Usages: 
+* `[Column.Name(columnName)]`
 
 Defines the name of the column in the database. If omitted, the field name will be used.
 
 #####`[Column.PrimaryKey]`
 
-Usage: `[Column.PrimaryKey]`
-Usage: `[Column.PrimaryKey(AutoIncrement=true|false)]`
+Usages: 
+* `[Column.PrimaryKey]`
+* `[Column.PrimaryKey(AutoIncrement=true|false)]`
 
 Defines the primary key field for the class. When used with AutoIncrement=true, the primary key will be incremented for each inserted record in the database. AutoIncrement can be set to false to override behavior of the naming convention (see [[Naming Conventions]])
 
