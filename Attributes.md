@@ -24,6 +24,12 @@ Usages:
 
 Defines the primary key field for the class. When used with AutoIncrement=true, the primary key will be incremented for each inserted record in the database. AutoIncrement can be set to false to override behavior of the naming convention (see [[Naming Conventions]])
 
+#####`[Column.Ignore]`
+
+Usages: 
+* `[Column.Ignore]`
+
+Tells the ORM not to map the field to a column in the database
 
 
 _WORK IN PROGRESS - TO BE COMPLETED_
