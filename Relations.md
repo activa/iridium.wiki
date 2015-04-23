@@ -99,6 +99,11 @@ In addition, you can also filter the related records:
 // retrieve all orders from customer within the last month
 foreach (var order in customer.Orders.Where(o => o.OrderDate >= DateTime.Today.AddMonths(-1)))
    /* do something with order */
+
+// note that this query will be translated to proper SQL if the 
+// database is a SQL database. The generated SQL will be something like this:
+//
+//  select * from Order where CustomerID=@custID and OrderDate>=@date
 ```
 
 If you don't declare the one-to-many relation as `IEnumerable<T>` or `IDataSet<T>`, you will need to manually load the relations when you need them:
