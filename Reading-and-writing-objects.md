@@ -1,6 +1,6 @@
 #### Writing objects
 
-There are 2 methods available to store an object in the database:
+There are 4 methods available to store an object in the database:
 
 * `Insert(T obj, bool saveRelations = false)`
 * `Update(T obj, bool saveRelations = false)`
