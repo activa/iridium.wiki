@@ -6,6 +6,7 @@
 * [[Naming conventions]]
 * [[Reading and writing objects]]
 * [[Relations]]
+* [[Adhoc queries]]
 
 ######Platforms
 * [[SQLite on iOS]]
