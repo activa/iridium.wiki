@@ -38,7 +38,7 @@ Returns a dataset for the given class type.
 
 ####Description
 
-Creates a table in the database for the given class type.
+Creates a table in the database for the given class type. If fields in the class are not yet in the database table, they will be created. However, changing the type of a field is not supported.
 
 ---
 
