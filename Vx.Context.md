@@ -4,6 +4,7 @@
   * [`DataSet<T>()`](#datasett)
   * [`CreateTable<T>(...)`](#createtablet)
   * [`Read<T>(key)`](#readtkey)
+  * [`Read<T>(condition)`](#readtcondition)
 
 ## Constructors
 
