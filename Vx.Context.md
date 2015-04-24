@@ -6,13 +6,13 @@ Creates a data context for the given data provider.
 
 ### Methods
 
-#####`DataSet<T>()`
+####`DataSet<T>()`
 
 Returns `IDataSet<T>`
 
 Returns a dataset for the given class type.
 
-#####`CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
+####`CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
 
 Creates a table in the database for the given class type.
 
