@@ -31,10 +31,10 @@ Returns a dataset for the given class type.
 ####Parameters
 
 ######recreateTable
-If true, the table will be dropped and recreated|
+> If true, the table will be dropped and recreated|
 
 ######recreateIndexes
-If true, the indexes will be rebuilt|
+> If true, the indexes will be rebuilt|
 
 ####Description
 
@@ -48,9 +48,10 @@ Creates a table in the database for the given class type.
 ####Parameters
 
 ######key
-For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
+> For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
+
 ######relationsToLoad
-One ore more relations to load
+> One ore more relations to load
 
 ####Description
 
