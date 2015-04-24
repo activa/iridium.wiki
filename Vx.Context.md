@@ -15,7 +15,7 @@ Creates a data context for the given data provider.
 
 ## Methods
 
-###`DataSet<T>()`
+####`DataSet<T>()`
 * `IDataSet<T> DataSet<T>()`
 
 ####Parameters
@@ -25,7 +25,7 @@ None
 Returns a dataset for the given class type.
 
 ---
-###`CreateTable<T>(...)`
+####*`CreateTable<T>(...)`*
 * `IDataSet<T> CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
 
 ####Parameters
