@@ -20,10 +20,9 @@ public class Order
 }
 ```
 
-The default naming convention is for the relation key to be the same name as the primary key of the related class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(LocalKey="CustID")]`. _LocalKey_ refers to the field name in the class itself, not the related class.
+The default naming convention is for the relation key to be the same name as the primary key of the related class. This can be overridden with properties of the [Relation] attribute. For example, `[Relation(LocalKey="CustID")]`. _LocalKey_ refers to the field name in the class itself, not the related class.
 
 ##### One-To-Many
-
 To define a one-to-many relation, create a collection (enumerable) field or property of the related class and either mark it with the `[Relation]` attribute or make the field of type `IDataSet<T>`:
 
 ```csharp
@@ -123,4 +122,38 @@ var customer = dbContext.Read(customerId, c => c.Orders);
 
 foreach (var order in customer.Orders)
     /* do something with order */;
+```
+
+#####Reverse relations
+
+When a reverse relation is detected, the corresponding object will automatically be set to the parent object. 
+
+For example, given the following relations:
+
+```csharp
+public class Order
+{
+    public int OrderID;
+
+    [Relation] public IDataSet<OrderItem> OrderItems;
+}
+
+public class OrderItem
+{
+    public int OrderItemID;
+    public int OrderID;
+
+    [Relation] public Order Order;
+}
+```
+
+When the Many-To-One `OrderItems` relation is read, the `Order` objects in the `OrderItem` objects is set to the parent `Order` object. It will reference the same object in memory:
+
+```csharp
+var order = db.Read<Order>(orderId);
+
+foreach (var orderItem in order.OrderItems)
+{
+    // orderItem.Order == order
+}
 ```
