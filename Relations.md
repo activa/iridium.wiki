@@ -148,7 +148,7 @@ public class OrderItem
 }
 ```
 
-When the Many-To-One `OrderItems` relation is read, the `Order` objects in the `OrderItem` objects is set to the parent `Order` object. It will reference the same object in memory:
+When the One-To-Many relation `OrderItems` is read, the `Order` objects in the `OrderItem` objects is set to the parent `Order` object. It will reference the same object in memory:
 
 ```csharp
 var order = db.Read<Order>(orderId);
