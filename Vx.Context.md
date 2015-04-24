@@ -53,8 +53,12 @@ Creates a table in the database for the given class type.
 ######relationsToLoad
 > One ore more relations to load
 
+####Return value
+The object read from the database. If the object was not found, `null` is returned
+
 ####Description
 
+Reads a single object from the database.
 ----
 
 ####`Read<T>(condition)`
