@@ -59,6 +59,7 @@ The object read from the database. If the object was not found, `null` is return
 ####Description
 
 Reads a single object from the database.
+
 ----
 
 ####`Read<T>(condition)`
