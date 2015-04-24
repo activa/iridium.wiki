@@ -52,7 +52,7 @@ Creates a table in the database for the given class type. If fields in the class
 > For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
 
 ######relationsToLoad
-> One ore more relations to load
+> One ore more relations to load after reading the record. The expression has to be in the form `obj => obj.Relation`
 
 ####Return value
 The object read from the database. If the object was not found, `null` is returned
