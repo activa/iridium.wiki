@@ -47,5 +47,11 @@ Creates a table in the database for the given class type.
 
 ####`Read<T>(key)`
 
-######Signature
-`T Read<T>(object key, params Expression<Func<T, object>>[] relationsToLoad)`
+* `T Read<T>(object key, params Expression<Func<T, object>>[] relationsToLoad)`
+
+######Parameters
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+key|object|Primary key value. For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
+relationsToLoad|lambda|one ore more relations to load
