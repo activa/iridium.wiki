@@ -2,7 +2,7 @@
   * [`Vx.Context()`](#vxcontextidataproviderdataprovider)
 * Methods
   * [`DataSet<T>()`](#datasett)
-  * [`CreateTable<T>(...)](#createtablet)
+  * [`CreateTable<T>(...)`](#createtablet)
   * [`Read<T>(key)`](#readtkey)
 
 ## Constructors
