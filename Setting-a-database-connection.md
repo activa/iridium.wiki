@@ -5,8 +5,7 @@ var dbContext = new Vx.Context(new SqliteDataProvider("my.db"));
 
 // store dbContext somewhere
 
-// OR assign it to the default static context property:
-Vx.DB = dbContext;
+// OR use the static Vx.DB property, which points to the first created context
 ```
 
 All database providers also have a dedicated Context class that you can use:
@@ -16,16 +15,17 @@ var dbContext = new SqliteContext("my.db");
 
 Any database operation performed on a table needs a IDataSet<T>, which is an immutable object. To get a dataset for a context, call the `DataSet<T>()` method:
 
+(note that the static Vx.DB property is used in this example)
 ```csharp
-var customer = dbContext.DataSet<Customer>().Read(1);
+var customer = Vx.DB.DataSet<Customer>().Read(1);
 
 // To work with single objects, you don't actually need a DataSet<T>:
 
-var customer = dbContext.Read<Customer>(1);
+var customer = Vx.DB.Read<Customer>(1);
 //
-dbContext.Save(customer);
+Vx.DB.Insert(customer);
 //
-dbContext.Delete(customer);
+Vx.DB.Delete(customer);
 ```
 The dataset class is lightweight so there's very little penalty in calling DataSet<T> every time, but it's not very readable so it may be better to store the dataset objects for later use:
 
@@ -36,7 +36,7 @@ var dbProducts = dbContext.DataSet<Product>();
 
 // You can use those datasets many times as they are immutable:
 
-dbCustomers.Save(new Customer { ... });
+dbCustomers.Insert(new Customer { ... });
 var someCustomers = dbCustomers.Where(...);
 ```
 
@@ -91,4 +91,3 @@ public void Main()
               );
 }
 ```
-
