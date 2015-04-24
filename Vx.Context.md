@@ -1,3 +1,10 @@
+* Constructors
+  * [`Vx.Context()`](#vxcontextidataproviderdataprovider)
+* Methods
+  * [`DataSet<T>()`](#datasett)
+  * [`CreateTable<T>(...)](#createtablet)
+  * [`Read<T>(key)`](#readtkey)
+
 ## Constructors
 
 ####`Vx.Context(IDataProvider dataProvider)`
