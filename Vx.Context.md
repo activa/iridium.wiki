@@ -6,7 +6,9 @@ Creates a data context for the given data provider.
 
 ### Methods
 
-#####`IDataSet<T> DataSet<T>()`
+#####`DataSet<T>()`
+
+Returns `IDataSet<T>`
 
 Returns a dataset for the given class type.
 
@@ -14,7 +16,6 @@ Returns a dataset for the given class type.
 
 Creates a table in the database for the given class type.
 
-Parameters:
 |Parameter|Type|Description|
 |---------|----|-----------|
 |recreateTable|bool|if true, the table will be dropped and recreated|
