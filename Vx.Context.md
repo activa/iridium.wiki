@@ -25,7 +25,7 @@ None
 Returns a dataset for the given class type.
 
 ---
-####*`CreateTable<T>(...)`*
+####`CreateTable<T>(...)`
 * `IDataSet<T> CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
 
 ####Parameters
