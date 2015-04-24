@@ -32,26 +32,32 @@ Returns a dataset for the given class type.
 ######Signature
 `IDataSet<T> CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
 
-######Parameters
+#####Parameters
 
-|Parameter|Type|Description|
-|---------|----|-----------|
-|recreateTable|bool|if true, the table will be dropped and recreated|
-|recreateIndexes|bool|if true, the indexes will be rebuilt|
+######recreateTable
+If true, the table will be dropped and recreated|
 
-######Description
+######recreateIndexes
+If true, the indexes will be rebuilt|
+
+#####Description
 
 Creates a table in the database for the given class type.
 
 ---
 
 ####`Read<T>(key)`
-
 * `T Read<T>(object key, params Expression<Func<T, object>>[] relationsToLoad)`
 
-######Parameters
+#####Parameters
 
-|Parameter|Type|Description|
-|---------|----|-----------|
-key|object|Primary key value. For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
-relationsToLoad|lambda|one ore more relations to load
+######key
+For objects with a single primary key, this should be a single value of the same type as the primary key. For objects with a composite primary key, an anonymous object with properties having the same names as the primary keys should be passed
+######relationsToLoad
+One ore more relations to load
+
+----
+
+####`Read<T>(condition)`
+* `T Read<T>(Expression<Func<T,bool>> condition,  params Expression<Func<T, object>>[] relationsToLoad)`
+
