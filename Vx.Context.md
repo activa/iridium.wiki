@@ -75,3 +75,24 @@ var rec = context.Read<ClassType>(new { Key1=1, Key2=2 });
 ####`Read<T>(condition)`
 * `T Read<T>(Expression<Func<T,bool>> condition,  params Expression<Func<T, object>>[] relationsToLoad)`
 
+####Parameters
+
+######condition
+> An expression used to find a specific object in the database.
+
+######relationsToLoad
+> One ore more relations to load after reading the record. The expression has to be in the form `obj => obj.Relation`
+
+####Return value
+The object read from the database. If the object was not found, `null` is returned
+
+####Description
+
+Reads a single object from the database based on a search expression. If more than one record matches the condition, only the first one is returned. You should make sure only one object matches the expression though.
+
+####Examples
+```csharp
+var customer = context.Read<Customer>(c => c.SSN == "999-99-9999");
+//
+var customer = context.Read<Customer>(c => c.Name == "John Doe", c => c.Orders);
+```
