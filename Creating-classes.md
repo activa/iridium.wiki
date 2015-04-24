@@ -19,11 +19,11 @@ You can use the following attributes to customize the mapping of a class to a re
 |Attribute| On |Description|
 |---------|----|-----------|
 |[Table.Name]|Class|Specifies the name of the table for a class|
-|[Column.PrimaryKey(AutoIncrement=true/false)]|Field|Defines a primary key field, optionally autoincremented|
-|[Column.Name(columnName)]|Field|Specifies the name of the column a field should be mapped to|
-|[Column.Size(size,scale)]|Field|The size (width) of a field in the database. Mostly used with string and decimal data types. The `scale` parameter is optional|
+|[Column.PrimaryKey(...)]|Field|Defines a primary key field, optionally autoincremented|
+|[Column.Name(...)]|Field|Specifies the name of the column a field should be mapped to|
+|[Column.Size(...)]|Field|The size (width) of a field in the database. Mostly used with string and decimal data types. The `scale` parameter is optional|
 |[Column.LargeText]|Field|Marks the field as a large text field (blob text)|
-|[Column.Indexed(indexName,Position=pos)]|Field|Creates an index for this field, optionally specifying the name of the index and the position of the field within that index|
+|[Column.Indexed(...)]|Field|Creates an index for this field, optionally specifying the name of the index and the position of the field within that index|
 |[Column.Null]|Field|Specifies that a field should be nullable in the database|
 |[Column.NotNull]|Field|Specifies that a field should not be nullable in the database|
 |[Column.Ignore]|Field|Does not map the field to a database field|
