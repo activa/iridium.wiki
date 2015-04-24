@@ -61,6 +61,15 @@ The object read from the database. If the object was not found, `null` is return
 
 Reads a single object from the database.
 
+####Examples
+```csharp
+var customer = context.Read<Customer>(customerId);
+//
+var customer = context.Read<Customer>(customerId, c => c.Orders);
+//
+var rec = context.Read<ClassType>(new { Key1=1, Key2=2 });
+```
+
 ----
 
 ####`Read<T>(condition)`
