@@ -1,10 +1,10 @@
-### Constructors
+## Constructors
 
 ####`Vx.Context(IDataProvider dataProvider)`
 
 Creates a data context for the given data provider.
 
-### Methods
+## Methods
 
 ####`DataSet<T>()`
 
