@@ -4,6 +4,8 @@
 
 Creates a data context for the given data provider.
 
+---
+
 ## Methods
 
 ####`DataSet<T>()`
@@ -17,7 +19,8 @@ None
 ######Description
 Returns a dataset for the given class type.
 
-####`CreateTable<T>()`
+---
+####`CreateTable<T>(...)`
 
 ######Signature
 `IDataSet<T> CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
@@ -32,3 +35,10 @@ Returns a dataset for the given class type.
 ######Description
 
 Creates a table in the database for the given class type.
+
+---
+
+####`Read<T>(key)`
+
+######Signature
+`T Read<T>(object key, params Expression<Func<T, object>>[] relationsToLoad)`
