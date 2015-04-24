@@ -1,6 +1,6 @@
 ### Constructors
 
-#####`Vx.Context(IDataProvider dataProvider)`
+####`Vx.Context(IDataProvider dataProvider)`
 
 Creates a data context for the given data provider.
 
@@ -8,15 +8,27 @@ Creates a data context for the given data provider.
 
 ####`DataSet<T>()`
 
-Returns `IDataSet<T>`
+######Signature
+`IDataSet<T> DataSet<T>()`
 
+######Parameters
+None
+
+######Description
 Returns a dataset for the given class type.
 
-####`CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
+####`CreateTable<T>()`
 
-Creates a table in the database for the given class type.
+######Signature
+`IDataSet<T> CreateTable<T>(bool recreateTable = false, bool recreateIndexes = false)`
+
+######Parameters
 
 |Parameter|Type|Description|
 |---------|----|-----------|
 |recreateTable|bool|if true, the table will be dropped and recreated|
 |recreateIndexes|bool|if true, the indexes will be rebuilt|
+
+######Description
+
+Creates a table in the database for the given class type.
