@@ -1,9 +1,7 @@
 Velox.DB supports two types of relations:
 * [Many-To-One](#many-to-one)
 * [One-To-Many](#one-to-many)
-* One-To-One
-
-One-To-One relations can be defined by creating a Many-To-One relation on both related classes.
+* [One-To-One](#one-to-one)
 
 #### Defining relations
 
@@ -47,9 +45,15 @@ public class Customer
 
 The default naming convention is for the relation key in the related class to be the same name as the primary key of the declaring class. This can be overriden with properties of the [Relation] attribute. For example, `[Relation(ForeignKey="CustID")]`. _ForeignKey_ refers to the field name in related class.
 
+
+#####One-To-One
+
+A One-to-One relation is the same as a Many-to-One relation, with the only difference being that the reverse relation's object is automatically set when a one-to-one relation is loaded. A One-to-One relation should be tagged in the class using the attribute `[Relation.OneToOne]`.
+
+
 #### Reading relations
 
-Many-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>` or `IEnumerable<T>`.
+Many-To-One and One-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>` or `IEnumerable<T>`.
 
 There are several ways to load relations:
 
@@ -127,7 +131,7 @@ foreach (var order in customer.Orders)
 
 #####Reverse relations
 
-When a reverse relation is detected, the corresponding object will automatically be set to the parent object. 
+When a reverse relation is detected, the corresponding object will automatically be set to the parent object (for One-To-Many and One-To-One relations).
 
 For example, given the following relations:
 
