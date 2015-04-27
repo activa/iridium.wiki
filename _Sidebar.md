@@ -8,6 +8,7 @@
 * [[Relations]]
 * [[Async]]
 * [[Adhoc queries]]
+* [[LINQ queries]]
 
 ######Platforms
 * [[SQLite on iOS]]
