@@ -3,6 +3,7 @@
   * [One-To-Many](#one-to-many)
   * [One-To-One](#one-to-one)
 * [Reading relations](#reading-relations)
+* [Prefetching relations](#prefetching-relations)
 * [Reverse relations](#reverse-relations)
 
 #### Defining relations
