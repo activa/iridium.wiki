@@ -131,7 +131,7 @@ foreach (var order in customer.Orders)
     /* do something with order */;
 ```
 
-#####Prefetching relations
+####Prefetching relations
 
 When reading collections of objects, it's possible to load many-to-one relations in one single query. This will improve performance a lot.
 
@@ -158,7 +158,7 @@ foreach (var order in dbContext.Orders.WithRelations(order => order.Customer)
 ```
 In the example above, only one query will be run on the database. All related customer records are loaded in one database queries. 
 
-#####Reverse relations
+####Reverse relations
 
 When a reverse relation is detected, the corresponding object will automatically be set to the parent object (for One-To-Many and One-To-One relations).
 
