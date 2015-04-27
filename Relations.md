@@ -1,7 +1,9 @@
-Velox.DB supports two types of relations:
-* [Many-To-One](#many-to-one)
-* [One-To-Many](#one-to-many)
-* [One-To-One](#one-to-one)
+* [Defining relations](#defining-relations)
+  * [Many-To-One](#many-to-one)
+  * [One-To-Many](#one-to-many)
+  * [One-To-One](#one-to-one)
+* [Reading relations](#reading-relations)
+* [Reverse relations](#reverse-relations)
 
 #### Defining relations
 
@@ -53,7 +55,7 @@ A One-to-One relation is the same as a Many-to-One relation, with the only diffe
 
 #### Reading relations
 
-Many-To-One and One-To-One relations are never read automatically. One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>` or `IEnumerable<T>`.
+Many-To-One and One-To-One relations are never read automatically (except when [prefetching](#prefetching-relations). One-To-Many relations are lazily loaded when the collection type is `IDataSet<T>` or `IEnumerable<T>`.
 
 There are several ways to load relations:
 
@@ -128,6 +130,33 @@ var customer = dbContext.Read(customerId, c => c.Orders);
 foreach (var order in customer.Orders)
     /* do something with order */;
 ```
+
+#####Prefetching relations
+
+When reading collections of objects, it's possible to load many-to-one relations in one single query. This will improve performance a lot.
+
+For example, loading a list of orders:
+
+```csharp
+foreach (var order in dbContext.Orders)
+{
+    Vx.LoadRelations(order, order => order.Customer);
+
+    Console.WriteLine("Order #{0}, Customer {1}", order.OrderID, order.Customer.Name);
+}
+```
+
+If you have 100 orders, a total of 101 queries will be done on the database: one to read the order records and one for each order's customer record.
+
+The solution is to specify one or more Many-to-One relations to read with the collection:
+
+```csharp
+foreach (var order in dbContext.Orders.WithRelations(order => order.Customer)
+{
+    Console.WriteLine("Order #{0}, Customer {1}", order.OrderID, order.Customer.Name);
+}
+```
+In the example above, only one query will be run on the database. All related customer records are loaded in one database queries. 
 
 #####Reverse relations
 
