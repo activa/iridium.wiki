@@ -9,6 +9,7 @@
 * [[Async]]
 * [[Adhoc queries]]
 * [[LINQ queries]]
+* [[Events]]
 
 ######Platforms
 * [[SQLite on iOS]]
