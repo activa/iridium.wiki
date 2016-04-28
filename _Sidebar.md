@@ -10,6 +10,7 @@
 * [[Adhoc queries]]
 * [[LINQ queries]]
 * [[Events]]
+* [[Transactions]]
 
 ######Platforms
 * [[SQLite on iOS]]
