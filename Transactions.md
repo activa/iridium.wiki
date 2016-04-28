@@ -1,4 +1,4 @@
-Transactions can be implemented by creating a Vx.Transaction object and calling Commmit() or Rollback() on the object:
+Transactions can be implemented by creating a Vx.Transaction object and calling Commit() or Rollback() on the object:
 
 ```csharp
 using (var transaction = new Vx.Transaction(dbContext))
