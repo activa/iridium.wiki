@@ -42,7 +42,7 @@ var someCustomers = dbCustomers.Where(...);
 
 But there's a better way:
 
-#####Deriving from Vx.Context
+###Deriving from Vx.Context
 
 You can derive your own context class from Vx.Context and let Velox.DB create all the datasets for you:
 
@@ -63,7 +63,7 @@ var db = new MyContext();
 var customer = db.Customers.Read(1);
 ```
 
-######Static context
+####Static context
 
 If you prefer to have your context and datasets available as static fields, you can do something like this:
 
