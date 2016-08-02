@@ -16,6 +16,6 @@ Features:
   - MySql (Windows)
   - More to come...
 
-Velox.DB is available on Nuget, including data providers for Sqlite (iOS and Windows), MySql and SQL Server.
+Velox.DB is available on Nuget, including data providers for Sqlite, MySql and SQL Server.
 
 Check out the quick overview of Velox.DB: [[Quick Overview]]
