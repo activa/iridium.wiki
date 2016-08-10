@@ -1,7 +1,7 @@
-Transactions can be implemented by creating a Vx.Transaction object and calling Commit() or Rollback() on the object:
+Transactions can be implemented by creating a Transaction object and calling Commit() or Rollback() on the object:
 
 ```csharp
-using (var transaction = new Vx.Transaction(dbContext))
+using (var transaction = new Transaction(dbContext))
 {
    dbContext.Insert(new Product() {...});
 
@@ -9,7 +9,7 @@ using (var transaction = new Vx.Transaction(dbContext))
 }
 ```
 ```csharp
-using (var transaction = new Vx.Transaction(dbContext))
+using (var transaction = new Transaction(dbContext))
 {
    dbContext.Insert(new Product() {...});
 
