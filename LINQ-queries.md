@@ -1,4 +1,4 @@
-Velox.DB will try to translate LINQ query expression into server-side queries (if the data provider supports it). Currently this is supported by any SQL data provider.
+Iridium will try to translate LINQ query expression into server-side queries (if the data provider supports it). Currently this is supported by any SQL data provider.
 
 Queries can be performed across relations and if possible the query will be translated to a server-side query with the appropriate joins.
 
