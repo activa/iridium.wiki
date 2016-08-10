@@ -1,19 +1,19 @@
-To use Velox.DB with SQLite in a regular Windows application, add the Velox.DB.Sqlite Nuget package to your app. All required libraries will be installed, including the 32 bit and 64 bit native Sqlite DLLs.
+To use Velox.DB with SQLite in a regular Windows (desktop or server) application, add the Iridium Nuget package to your app. All required libraries will be installed, including the 32 bit and 64 bit native Sqlite DLLs.
 
 #### Using a SQLite database
 
 ##### The simplest way
 
 ```csharp
-SqliteContext.Use("Data\\my.db");
+var dbContext = new SqliteContext("Data\\my.db");
 
 // ...
 
-Vx.DB.CreateTable<Customer>();
+dbContext.CreateTable<Customer>();
 //
-Vx.DB.DataSet<Customer>().Save(new Customer { Name = "John" });
+dbContext.DataSet<Customer>().Save(new Customer { Name = "John" });
 //
-var johnCustomers = from c in Vx.DB.DataSet<Customer>() 
+var johnCustomers = from c in dbContext.DataSet<Customer>()
                     where c.Name.StartsWith("John") 
                     select c;
 ```
@@ -58,3 +58,4 @@ var dbContext = new DbContext();
 
 dbContext.FileName = "Data\\my.db";
 ```
+
