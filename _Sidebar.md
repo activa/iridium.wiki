@@ -1,4 +1,4 @@
-* [[Quick Overview]]
+* [[Quick Overview|Home]]
 
 ######Using Iridium
 * [[Setting a database connection]]
