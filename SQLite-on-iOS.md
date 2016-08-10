@@ -1,4 +1,4 @@
-To use Iridium with SQLite in Xamarin.iOS, you only need the Iridium library to your app (available as a Nuget package). No other libraries are required.
+To use Iridium with SQLite in Xamarin.iOS, you only need to add the Iridium library to your app (available as a Nuget package). No other libraries are required.
 
 #### Using a SQLite database
 
