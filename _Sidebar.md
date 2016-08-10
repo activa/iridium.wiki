@@ -1,6 +1,6 @@
 * [[Quick Overview]]
 
-######Using Velox.DB
+######Using Iridium
 * [[Setting a database connection]]
 * [[Creating classes]]
 * [[Naming conventions]]
@@ -23,9 +23,9 @@
 
 ######Reference
 * [[Attributes]]
-* [[Vx.Context]]
+* [[StorageContext]]
 * [[IDataSet]]
-* [[Vx.Config]]
+* [[Ir.Config]]
 
 ######Future
 * [[Planned features]]
