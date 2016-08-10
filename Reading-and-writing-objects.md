@@ -7,7 +7,7 @@ There are 4 methods available to store an object in the database:
 * `InsertOrUpdate(T obj, bool saveRelations = false)`
 * `Save(T obj, bool saveRelations = false, bool create = null)`
 
-All those methods are defined on the DataSet<T> class and on the Vx.Context class. It makes no difference which one you use (except when you use the same object class in more than one context). 
+All those methods are defined on the DataSet<T> class and on the StorageContext class. It makes no difference which one you use (except when you use the same object class in more than one context). 
 
 * `Insert()` will create a new record in the database.
 * `Update()` will update an existing record. 
@@ -26,7 +26,7 @@ The following methods are available to read a single object from the database:
 * `T Load(T obj, object key)`
 * `T Load(...condition..., object key)`
 
-All those methods are defined on the DataSet<T> class and on the Vx.Context class. It makes no difference which one you use (except when you use the same object class in more than one context). If you use `Read()` on the Vx.Context class, you need to specify the type of object to read: `Read<T>(key)`.
+All those methods are defined on the DataSet<T> class and on the StorageContext class. It makes no difference which one you use (except when you use the same object class in more than one context). If you use `Read()` on the StorageContext class, you need to specify the type of object to read: `Read<T>(key)`.
 
 `Read()` will read a single object with the given primary key(s) or the first object that matches the given condition. If the object isn't found, `null` will be returned.
 `Load()` will load data from the database for the given primary key(s) or the first object that matches the given condition and store it in the object. This is generally not used very often, except in case you have fields in the object that are not mapped to database fields.
@@ -74,5 +74,6 @@ customer.Save(); // is equivalent to dbContext.Save(customer)
 customer.Delete(); // is equivalent to dbContext.Delete(customer)
 ```
 
-To be able to use those extension methods, your object classes should implement the `IEntity` interface. The interface doesn't have any methods as it is just a marker to tell Velox.DB that it should add extension methods to your classes.
+To be able to use those extension methods, your object classes should implement the `IEntity` interface. The interface doesn't have any methods as it is just a marker to tell Iridium that it should add extension methods to your classes.
 
+These methods only work when you have just one active StorageContext. When the first StorageContext instance is created in your application, the static property `StorageContext.Instance` will be set to that instance.
