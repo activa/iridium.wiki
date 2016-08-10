@@ -14,7 +14,7 @@ The "before" events can be cancelled by setting the `Cancel` property of the eve
 Events are attached to the DataSet's `Events` property:
 
 ```csharp
-var dbCustomers = Vx.DataSet<Customer>();
+var dbCustomers = dbContext.DataSet<Customer>();
 
 dbCustomers.Events.ObjectCreating += (sender,args) => {
    Console.WriteLine("Creating customer {0}", args.Value.Name);
