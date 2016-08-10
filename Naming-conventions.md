@@ -41,7 +41,7 @@ public class OrderItem
 An alternative naming convention is to use "ID" as the primary key. To use this naming convention you can redefine the naming convention as follows:
 
 ```csharp
-Vx.Config.NamingConvention = new NamingConvention() {
+Ir.Config.NamingConvention = new NamingConvention() {
                PrimaryKeyName = "ID",
                OneToManyForeignKeyName = NamingConvention.CLASS_NAME + "ID",
                ManyToOneLocalKeyName = NamingConvention.RELATION_CLASS_NAME + "ID"
@@ -80,8 +80,8 @@ public class OrderItem
 }
 ```
 
-To fully customize the naming convention, you can create your own naming convention class derived from `NamingConvention` and tell Velox.DB to use it:
+To fully customize the naming convention, you can create your own naming convention class derived from `NamingConvention` and tell Iridium to use it:
 
 ```csharp
-Vx.Config.NamingConvention = new MyNamingConvention();
+Ir.Config.NamingConvention = new MyNamingConvention();
 ```
