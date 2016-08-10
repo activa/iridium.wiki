@@ -1,4 +1,4 @@
-To use Velox.DB with SQLite in Xamarin.iOS, add the Velox.DB.Sqlite Nuget package to your app. All required libraries will be installed.
+To use Iridium with SQLite in Xamarin.iOS, you only need the Iridium library to your app (available as a Nuget package). No other libraries are required.
 
 #### Using a SQLite database
 
@@ -6,16 +6,15 @@ To use Velox.DB with SQLite in Xamarin.iOS, add the Velox.DB.Sqlite Nuget packag
 
 ```csharp
 var dbName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "my.db";
-
-SqliteContext.Use(dbName);
+var dbContext = new SqliteContext(dbName);
 
 // ...
 
-Vx.DB.CreateTable<Customer>();
+dbContext.CreateTable<Customer>();
 //
-Vx.DB.DataSet<Customer>().Save(new Customer { Name = "John" });
+dbContext.DataSet<Customer>().Save(new Customer { Name = "John" });
 //
-var johnCustomers = from c in Vx.DB.DataSet<Customer>()
+var johnCustomers = from c in dbContext.DataSet<Customer>()
                     where c.Name.StartsWith("John") 
                     select c;
 ```
