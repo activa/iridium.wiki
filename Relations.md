@@ -60,7 +60,7 @@ Many-To-One and One-To-One relations are never read automatically (except when [
 
 There are several ways to load relations:
 
-* Vx.LoadRelations(relation1, relation2, ...)
+* context.LoadRelations(relation1, relation2, ...)
 * context.Read(key, relation1, relation2, ...);
 * dataSet.WithRelations(relation1, relation2, ...)
 
@@ -75,7 +75,7 @@ var order = dbContext.Read<Order>(orderId, o => o.Customer);
 
 var order = dbContext.Read<Order>(orderId);
 
-Vx.LoadRelations(() => order.Customer);
+dbContext.LoadRelations(() => order.Customer);
 ```
 
 For one-to-many relations it can be a lot easier if you declare the relation using either `IDataSet<T>` or `IEnumerable<T>`. In that case you don't need to load the relation explicitly because the relation will be loaded the first time you try to enumerate the collection:
@@ -141,7 +141,7 @@ For example, loading a list of orders:
 ```csharp
 foreach (var order in dbContext.Orders)
 {
-    Vx.LoadRelations(order, order => order.Customer);
+    dbContext.LoadRelations(order, order => order.Customer);
 
     Console.WriteLine("Order #{0}, Customer {1}", order.OrderID, order.Customer.Name);
 }
@@ -157,7 +157,7 @@ foreach (var order in dbContext.Orders.WithRelations(order => order.Customer)
     Console.WriteLine("Order #{0}, Customer {1}", order.OrderID, order.Customer.Name);
 }
 ```
-In the example above, only one query will be run on the database. All related customer records are loaded in one database queries. 
+In the example above, only one query will be run on the database. All related customer records are loaded in one database query. 
 
 ####Reverse relations
 
