@@ -1,6 +1,6 @@
 * [[Quick Overview|Home]]
 
-######Using Iridium
+###### Using Iridium
 * [[Setting a database connection]]
 * [[Creating classes]]
 * [[Naming conventions]]
@@ -12,7 +12,7 @@
 * [[Events]]
 * [[Transactions]]
 
-######Platforms
+###### Platforms
 * [[SQLite on iOS]]
 * [[SQLite on Android]]
 * [[SQLite on Windows]]
@@ -21,11 +21,11 @@
 * [[SQL Server]]
 * [[MySql]]
 
-######Reference
+###### Reference
 * [[Attributes]]
 * [[StorageContext]]
 * [[IDataSet]]
 * [[Ir.Config]]
 
-######Future
+###### Future
 * [[Planned features]]
